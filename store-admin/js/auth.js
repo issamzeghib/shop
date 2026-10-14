@@ -1,0 +1,2 @@
+const sbAuth=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
+async function requireAdmin(){const {data:{session}}=await sbAuth.auth.getSession();if(!session){location.href='login.html';return false}const {data,error}=await sbAuth.from('admins').select('email').eq('email',session.user.email).maybeSingle();if(error||!data){await sbAuth.auth.signOut();location.href='login.html';return false}const out=document.querySelector('[data-logout]');if(out)out.onclick=async()=>{await sbAuth.auth.signOut();location.href='login.html'};return true}
